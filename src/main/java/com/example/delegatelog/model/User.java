@@ -3,6 +3,9 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.Size;
 
 @Entity
 @Table(name = "users")
@@ -11,15 +14,23 @@ public class User {
     @Id
     @GeneratedValue
     private long id;
+    @NotBlank
     private String ufname;
+    @NotBlank
     private String ulname;
+    @NotBlank
+    @Email
     private String email;
+    @NotBlank
+    @Size(min = 8, max = 64)
     private String pw;
+    private String role = "USER";
+    private String status = "PENDING";
 
     public User(){
     }
 
-    public User(long id, String ufname, String ulname, String email, String pw){
+    public User(long id, String ufname, String ulname, String email, String pw) {
         this.id = id;
         this.ufname = ufname;
         this.ulname = ulname;
@@ -65,5 +76,21 @@ public class User {
 
     public void setPw(String pw) {
         this.pw = pw;
+    }
+
+    public String getRole() {
+        return role;
+    }
+
+    public void setRole(String role) {
+        this.role = role;
+    }
+
+    public String getStatus() {
+        return status;
+    }
+
+    public void setStatus(String status) {
+        this.status = status;
     }
 }

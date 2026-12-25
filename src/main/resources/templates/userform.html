@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <title>com.example.delegatelog.model.Client Form</title>
-    <link rel="stylesheet" href="clientform.css"/>
+    <link rel="stylesheet" th:href="@{/style.css}">
 </head>
 <body>
 <header>
@@ -13,12 +13,12 @@
 </header>
 <br>
 <section>
-    <form method="post" action="/user/add" th:object="${user}">
+    <form method="post" th:action="@{/user/add}" th:object="${user}">
     <fieldset>
         <legend>Delegate Registration Form</legend>
-        <p><label>Delegate name: </label><input type="text" placeholder="First Name" th:field="*{ufname}"/><input type="text" placeholder="Last Name" th:field="*{ulname}"/></p>
-        <p><label>Delegate e-mail: </label><input type="text" placeholder="E-Mail..." th:field="*{email}"/></p>
-        <p><label>Set password: </label><input type="password" th:field="*{pw}"/></p>
+        <p><label>Delegate name: </label><input type="text" placeholder="First Name" th:field="*{ufname}" required/><input type="text" placeholder="Last Name" th:field="*{ulname}" required/></p>
+        <p><label>Delegate e-mail: </label><input type="email" placeholder="E-Mail..." th:field="*{email}" required/></p>
+        <p><label>Set password: </label><input type="password" th:field="*{pw}" required/></p>
         <p><button type="submit">Save Delegate</button> <button type="reset">Clear Form</button></p>
     </fieldset>
     </form>

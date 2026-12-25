@@ -26,7 +26,7 @@ public class UserService {
         this.passwordEncoder = passwordEncoder;
     }
 
-    public void registerUser(User user, User pw){
+    public void registerUser(User user){
         if (userRepository.existsByEmail(user.getEmail())) {
             throw new IllegalArgumentException("This email has already been registered");
         }
